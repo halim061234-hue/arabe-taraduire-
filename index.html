@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>محول الفيديو - YouTube & TikTok</title>
+  <meta name="description" content="حمّل فيديوهات يوتيوب وتيك توك واحصل على ترجمة النصوص بالعربية والفرنسية والإنجليزية." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1 class="logo">🎬 محوّل الفيديو</h1>
+      <p class="tagline">حمّل من يوتيوب وتيك توك &mdash; مع ترجمة النصوص بـ 3 لغات</p>
+
+      <!-- Language switcher for the UI -->
+      <div class="lang-switcher" role="tablist" aria-label="لغة الواجهة">
+        <button class="lang-btn active" data-ui-lang="ar" type="button">العربية</button>
+        <button class="lang-btn" data-ui-lang="fr" type="button">Français</button>
+        <button class="lang-btn" data-ui-lang="en" type="button">English</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- URL input section -->
+    <section class="card input-card">
+      <label for="url-input" class="input-label" data-i18n="urlLabel">
+        ألصق رابط الفيديو هنا (YouTube أو TikTok)
+      </label>
+      <div class="input-row">
+        <input
+          id="url-input"
+          type="url"
+          placeholder="https://www.youtube.com/watch?v=... أو https://www.tiktok.com/@user/video/..."
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button id="analyze-btn" class="btn-primary" type="button" data-i18n="analyzeBtn">
+          تحليل
+        </button>
+      </div>
+      <p id="error-msg" class="error-msg" hidden></p>
+    </section>
+
+    <!-- Loading -->
+    <div id="loading" class="loading" hidden>
+      <div class="spinner"></div>
+      <p data-i18n="loading">جارٍ التحليل...</p>
+    </div>
+
+    <!-- Results section -->
+    <section id="results" class="results" hidden>
+      <!-- Video info card -->
+      <article class="card video-card">
+        <div class="video-thumb">
+          <img id="video-thumbnail" src="" alt="" />
+          <span id="video-platform" class="platform-badge"></span>
+        </div>
+        <div class="video-meta">
+          <h2 id="video-title"></h2>
+          <p id="video-author" class="muted"></p>
+        </div>
+      </article>
+
+      <!-- Tabs -->
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="download" type="button" data-i18n="tabDownload">
+          ⬇️ تنزيل
+        </button>
+        <button class="tab-btn" data-tab="transcript" type="button" data-i18n="tabTranscript">
+          📝 ترجمة النص
+        </button>
+      </div>
+
+      <!-- Download panel -->
+      <article id="panel-download" class="card tab-panel">
+        <h3 data-i18n="downloadTitle">اختر الجودة</h3>
+        <p class="muted small" data-i18n="downloadHint">
+          سيتم فتح خدمة تنزيل خارجية موثوقة في تبويب جديد مع تمرير الرابط تلقائياً.
+        </p>
+        <div id="quality-list" class="quality-list"></div>
+      </article>
+
+      <!-- Transcript panel -->
+      <article id="panel-transcript" class="card tab-panel" hidden>
+        <h3 data-i18n="transcriptTitle">ترجمة النص</h3>
+
+        <div class="transcript-controls">
+          <label for="target-lang" data-i18n="targetLangLabel">اللغة الهدف:</label>
+          <select id="target-lang">
+            <option value="ar">العربية (Arabic)</option>
+            <option value="fr">Français (French)</option>
+            <option value="en">English</option>
+          </select>
+          <button id="fetch-transcript-btn" class="btn-secondary" type="button" data-i18n="fetchTranscriptBtn">
+            جلب وترجمة
+          </button>
+          <button id="copy-transcript-btn" class="btn-ghost" type="button" data-i18n="copyBtn" hidden>
+            📋 نسخ
+          </button>
+          <button id="download-transcript-btn" class="btn-ghost" type="button" data-i18n="downloadTxtBtn" hidden>
+            💾 تنزيل .txt
+          </button>
+        </div>
+
+        <p id="transcript-status" class="muted small"></p>
+
+        <div id="transcript-output" class="transcript-output" hidden></div>
+      </article>
+    </section>
+
+    <!-- Info / disclaimer -->
+    <section class="card disclaimer">
+      <h3 data-i18n="disclaimerTitle">⚠️ ملاحظة هامة</h3>
+      <ul>
+        <li data-i18n="disclaimer1">يحترم هذا الموقع شروط استخدام المنصات. حمّل فقط المحتوى الذي يحق لك تنزيله.</li>
+        <li data-i18n="disclaimer2">الترجمة متاحة فقط للفيديوهات التي تحتوي على نص (subtitles/CC) من المنصة.</li>
+        <li data-i18n="disclaimer3">تيك توك لا يوفّر دائماً نصاً قابلاً للقراءة الآلية.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      <span data-i18n="footerMadeWith">صُنع بـ</span> ❤️ &mdash;
+      HTML / CSS / JavaScript
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
